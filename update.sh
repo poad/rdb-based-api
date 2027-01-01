@@ -25,6 +25,10 @@ for target in "$@"; do
   fi
   echo ""
   pwd
+  if ! (rm -rf "${CURRENT}/${target}"/target); then
+    cd "${CUR}" || exit
+    exit 1
+  fi
 done
 
 if ! (cd "${CURRENT}" || exit && git add . && git commit -am "Bumps crates" && git push); then
